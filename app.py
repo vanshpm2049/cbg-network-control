@@ -287,7 +287,7 @@ k[2].metric("Places in catchment", f"{nv:,}")
 k[3].metric("Population (where tagged)", f"{pop:,}")
 k[4].metric("Shared by 2+ plants", f"{ov:,}", help="Places inside the catchment of more than one selected plant: feedstock competition.")
 
-tab_map, tab_an, tab_v, tab_reg = st.tabs(["Map", "Analytics", "Places", "Plant registry"])
+tab_map, tab_an, tab_v, tab_proc, tab_reg = st.tabs(["Map", "Analytics", "Places", "Procurement model", "Plant registry"])
 
 # ---------- map ----------
 with tab_map:
@@ -398,6 +398,11 @@ with tab_v:
         st.dataframe(show[cols].round(3), **W, hide_index=True,
                      column_config={"distance_km": st.column_config.NumberColumn("Distance (km)", format="%.1f")})
         st.download_button("Download places (CSV)", show[cols].to_csv(index=False).encode(), "places_in_radius.csv", "text/csv")
+
+# ---------- procurement model ----------
+with tab_proc:
+    import procurement
+    procurement.render(plants, W)
 
 # ---------- registry ----------
 with tab_reg:
